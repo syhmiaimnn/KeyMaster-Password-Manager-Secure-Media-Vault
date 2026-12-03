@@ -1,0 +1,195 @@
+# Builds and tests the KeyMaster crypto engine (the Rust part of Tier 2).
+#
+# You do not install Rust on your computer. GitHub does it here:
+#   1. rust-tests   runs the Rust tests (25 tests, known answers from OpenSSL
+#                   and the reference Argon2 library) and builds a Linux copy.
+#   2. android-libs builds the Android libraries (arm64-v8a, armeabi-v7a,
+#                   x86_64) and uploads them as the artifact
+#                   "keymaster-engine-android".
+#   3. dart-check   compiles the Dart side with Flutter, runs the Dart tests,
+#                   and runs the Rust library from Dart (dart:ffi) on Linux.
+#
+# It starts by itself when you push, or by hand: Actions tab -> "Crypto engine"
+# -> Run workflow.
+
+name: Crypto engine
+
+on:
+  push:
+    paths:
+      - 'engine/**'
+      - 'client/lib/**'
+      - 'client/test/**'
+      - 'client/pubspec.yaml'
+      - '.github/workflows/engine.yml'
+  pull_request:
+    paths:
+      - 'engine/**'
+      - 'client/lib/**'
+      - 'client/test/**'
+      - 'client/pubspec.yaml'
+      - '.github/workflows/engine.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  rust-tests:
+    name: 1. Rust tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine
+
+      - name: Run the Rust tests
+        run: |
+          if [ -f Cargo.lock ]; then LOCKED=--locked; else LOCKED=""; fi
+          cargo test --release $LOCKED
+
+      - name: Build the Linux library
+        run: |
+          if [ -f Cargo.lock ]; then LOCKED=--locked; else LOCKED=""; fi
+          cargo build --release $LOCKED
+
+      - name: Check that the library exports the five functions
+        run: |
+          nm -D --defined-only target/release/libkeymaster_engine.so > exports.txt
+          for name in km_engine_abi_version km_random_bytes km_aes256gcm_seal km_aes256gcm_open km_argon2id; do
+            grep -q " T $name\$" exports.txt || { echo "MISSING export: $name"; exit 1; }
+          done
+          echo "All five functions are exported."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-linux-x86_64
+          path: engine/target/release/libkeymaster_engine.so
+          if-no-files-found: error
+          retention-days: 14
+
+      # The exact crate versions used. Commit this file as engine/Cargo.lock
+      # and every later build uses exactly these versions.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-cargo-lock
+          path: engine/Cargo.lock
+          if-no-files-found: warn
+          retention-days: 14
+
+  android-libs:
+    name: 2. Android libraries
+    needs: rust-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine
+
+      - name: Find the Android NDK
+        run: |
+          echo "ANDROID_NDK_HOME=$ANDROID_NDK_HOME"
+          if [ -z "$ANDROID_NDK_HOME" ] || [ ! -d "$ANDROID_NDK_HOME" ]; then
+            echo "The Android NDK was not found on this runner."
+            exit 1
+          fi
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Build for the three Android CPUs
+        working-directory: engine
+        env:
+          # 16 KB page alignment, which newer Android versions expect.
+          RUSTFLAGS: -C link-arg=-Wl,-z,max-page-size=16384
+        run: |
+          if [ -f Cargo.lock ]; then LOCKED=--locked; else LOCKED=""; fi
+          cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o ../jniLibs build --release $LOCKED
+
+      - name: Check each library
+        run: |
+          NM="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            f="jniLibs/$abi/libkeymaster_engine.so"
+            test -s "$f" || { echo "MISSING $f"; exit 1; }
+            ls -l "$f"
+            "$NM" -D --defined-only "$f" > "exports-$abi.txt"
+            for name in km_engine_abi_version km_random_bytes km_aes256gcm_seal km_aes256gcm_open km_argon2id; do
+              grep -q " T $name\$" "exports-$abi.txt" || { echo "MISSING export $name in $abi"; exit 1; }
+            done
+            sha256sum "$f"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keymaster-engine-android
+          path: jniLibs
+          if-no-files-found: error
+          retention-days: 30
+
+  dart-check:
+    name: 3. Dart code and tests
+    needs: rust-tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-linux-x86_64
+          path: ${{ github.workspace }}/engine-lib
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter --version
+
+      - run: flutter pub get
+
+      - name: Analyze the Tier 2 files
+        run: >
+          flutter analyze --no-fatal-infos
+          lib/native_engine.dart
+          lib/engine_vectors.dart
+          lib/engine_status_screen.dart
+          lib/crypto_service.dart
+          lib/settings_screen.dart
+          test/engine_vectors_test.dart
+          test/native_engine_test.dart
+
+      - name: Run the crypto tests, with the Rust library loaded from Dart
+        env:
+          KEYMASTER_ENGINE_LIB: ${{ github.workspace }}/engine-lib/libkeymaster_engine.so
+        run: >
+          flutter test
+          test/engine_vectors_test.dart
+          test/native_engine_test.dart
+          test/crypto_service_test.dart
+          test/crypto_bytes_test.dart
+          test/key_tree_test.dart
+          test/vault_slot_test.dart

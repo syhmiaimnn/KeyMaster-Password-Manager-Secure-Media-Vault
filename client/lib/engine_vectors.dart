@@ -1,0 +1,129 @@
+// Known-answer test vectors for the crypto engine. Do not edit by hand.
+//
+// Made with two tools that are independent of both the Rust engine and the
+// Dart cryptography package: OpenSSL (AES-256-GCM) and the reference C
+// implementation of Argon2 (libargon2). The Rust tests use the same values,
+// so Rust, Dart and the references must all agree.
+
+/// One AES-256-GCM case. All fields are lowercase hex.
+class AesVector {
+  const AesVector({
+    required this.name,
+    required this.key,
+    required this.aad,
+    required this.plain,
+    required this.sealed,
+  });
+
+  final String name;
+  final String key;
+  final String aad;
+  final String plain;
+
+  /// nonce (12 bytes) + ciphertext + tag (16 bytes)
+  final String sealed;
+}
+
+/// One Argon2id case. Password, salt and hash are lowercase hex.
+class ArgonVector {
+  const ArgonVector({
+    required this.name,
+    required this.password,
+    required this.salt,
+    required this.memory,
+    required this.iterations,
+    required this.lanes,
+    required this.length,
+    required this.hash,
+  });
+
+  final String name;
+  final String password;
+  final String salt;
+  final int memory;
+  final int iterations;
+  final int lanes;
+  final int length;
+  final String hash;
+}
+
+const List<AesVector> aesVectors = [
+  AesVector(
+    name: 'empty message',
+    key: '000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f',
+    aad: '',
+    plain: '',
+    sealed: '000102030405060708090a0bf4c2db1dc38805a37b92171c5d0a81cc',
+  ),
+  AesVector(
+    name: 'short text with AAD',
+    key: '000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f',
+    aad: '6b65796d61737465723a76313a777261707065642d7661756c742d6b6579',
+    plain: '4b65794d6173746572',
+    sealed: '0c0d0e0f1011121314151617d39b10951e05883645509e508e91c1c12cd6db0c6038c1e337',
+  ),
+  AesVector(
+    name: '32-byte vault key',
+    key: '1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100',
+    aad: '6b65796d61737465723a76313a7661756c742d6974656d73',
+    plain: 'c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7',
+    sealed: '6465666768696a6b6c6d6e6f40d801f0bb676a17cb006f7f437241c9720c8fbb7ad82f879103a54621af13154667d94b48d6349ca166f309a9ab5e73',
+  ),
+  AesVector(
+    name: '1000 bytes',
+    key: '000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f',
+    aad: '6b65796d61737465723a76313a70686f746f3a6162633a66756c6c',
+    plain: '000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6',
+    sealed: '32333435363738393a3b3c3dc65aedc3c13987e4650ee08d57e0f1f776a209929d58b1fcc9031183ab2e856d0321e86833c62189b92550f4884bcdc2cfc5d5dee6f96602a2628b697319b01e8af598bd622eba64911b057ed85983d3cc0635c664cd2a7e4f294923de7321136177dcf918d5f13ca1903e171cfcfbcabef89dea301703e651527edb2166c07e6fe183faf7aa26a3436c29c15c3de8381594164168e73445a0c5cf17ab754312a1044fc781823106573baea43e421319d57ea17535c4d6757c2ed4dd7dcace127c60976ec32fc0d46185dfec45e09fd891a09853ab7b3f45825454348f2d2366091ea42497935e54ad2b1cd6cf9fa8a0828b19506c46399d96b6cdccaab462d0e77d6665227fced34723426fb564c0e04daa17b9cd409ffef5feb3b30a346365bf809fb02f363a774409e6def395338b0fe4bb566876f37e57c833d27fa0a803a70966cee5f3294faac0fd1680910eea44611b60e889b3710e43c9fe3e09dba942de3e4d40eeecdffe5888d86f31e49219ae2e600425278e37348cd36abb4631591a7f839375142578d7bf8b3c5ccc7d8a23096ac7441e9b03db2eccd4492e0d9d31b0b25a69deca2d456ae00b86da9aca0e86f5c44aa027616307c7f934aafed55e8f796c349036df9b85be3a577216a10ec10d79eb7130e9a706feeb9ba253b910e016e1be13f709fe664cc906bade7a23998a968fe1304bf96644ff4abcddb807fb5a7b17985138d759197a56ae839c033e5c00cbc4565ebea90f45fd6eefb4a7b153818c534940c24c25e7151ad08da6bf64575fddc60cdad1f6448f62057edc99201dfdc115c450da981dbc331061871b031dc0db92d42be75a4cb901c500ecd1173bf5ff8961a6b8ff726810760ca55473da02a765f202b9667a913aaf4f1601170efaa81a0786d85c7463dfad8b618fec9cc8a70a32f15ee3ad992c235ea137246a83f520834fb4dc5555a6a7037651b5e2c13e37fe3c850c63cf14859e747fdbab95caf8480d7da636de1d193f130080eb8c3709bb50b103d436607ab3cc3b9afd286266efffe49ae15e56c006149996a74dc390df13feca8332ef1ffd2dd5eae7a92b24c2a7881e0333070d3f4fc509f5f982af913262aa88cbec074d1a8a51c1f6631ee709809980094645b690f97359dd22b37e58bfda642934fab1886614e8d1301f1d7d8bf50a3e174298dac89ff58a3c7516fd31315d43e1b524d717cb9fa9ffb9f43be5ee91aad802996bbe0baf6a7ea08d8e222f2e7d267dda7a89c764a82e2a631930327c13b29f90f3fef699a92e572ba16285ab62833cc2ed2bac6be95a62e13a7617eb8c4072c2a08dc076e8cadc52c65a4703834b6c2f636978d1096ab95a6b7dfdab1a5d9ff623b0bb73ce375c7dcf96b4c219908fc9806b6e5cec7aeaaf5256bc20baf5458a7c41e86176da0d',
+  ),
+  AesVector(
+    name: 'NIST test case 16',
+    key: 'feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308',
+    aad: 'feedfacedeadbeeffeedfacedeadbeefabaddad2',
+    plain: 'd9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39',
+    sealed: 'cafebabefacedbaddecaf888522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f66276fc6ece0f4e1768cddf8853bb2d551b',
+  ),
+];
+
+const List<ArgonVector> argonVectors = [
+  ArgonVector(
+    name: 'KeyMaster settings (19456 KiB, 2 passes, 1 lane)',
+    password: '313233343536',
+    salt: '000102030405060708090a0b0c0d0e0f',
+    memory: 19456,
+    iterations: 2,
+    lanes: 1,
+    length: 32,
+    hash: 'c8fa4438a9a3a0d8fa4547bff90291dc8eb77770a9928455152beba8ab3814db',
+  ),
+  ArgonVector(
+    name: 'small and fast (64 KiB, 1 pass, 1 lane)',
+    password: '4b65794d6173746572',
+    salt: '101112131415161718191a1b1c1d1e1f',
+    memory: 64,
+    iterations: 1,
+    lanes: 1,
+    length: 32,
+    hash: '19d65bf4ab099adc9c84d31a5a05e84e31382b804e216091b9418dd757f52d94',
+  ),
+  ArgonVector(
+    name: 'two lanes (256 KiB, 2 passes, 2 lanes)',
+    password: '363534333231',
+    salt: '202122232425262728292a2b2c2d2e2f',
+    memory: 256,
+    iterations: 2,
+    lanes: 2,
+    length: 32,
+    hash: '6b329a6ed716f4b5965523ee16bf282797ecaebefae8964afca18e43cd12b46a',
+  ),
+  ArgonVector(
+    name: '64-byte output (128 KiB, 3 passes, 1 lane)',
+    password: '70696ec3a4c3b6c3bc',
+    salt: '303132333435363738393a3b3c3d3e3f',
+    memory: 128,
+    iterations: 3,
+    lanes: 1,
+    length: 64,
+    hash: '4872d00482a2083f6672ea27dce35dd243d5653387b2ff2f9520093b3b6840970daa010f39bd6cc706d1e310c661688f05a9a0b656a4b96e59a668d36ae536bd',
+  ),
+];

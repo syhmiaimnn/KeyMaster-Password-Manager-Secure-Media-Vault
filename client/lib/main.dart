@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'app_lock.dart';
 import 'app_settings.dart';
+import 'crypto_service.dart';
 import 'onboarding_screen.dart';
 import 'pin_setup_screen.dart';
 import 'security_service.dart';
@@ -21,6 +22,10 @@ bool get _useDevicePreview {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Tier 2: load the Rust crypto engine and test it. If it is missing or fails
+  // a check, the app uses the Dart code instead. This never throws.
+  CryptoService.prepareEngine();
 
   // Saved choices first, so the very first frame already has the right
   // theme and the screenshot guard is set before anything is shown.
