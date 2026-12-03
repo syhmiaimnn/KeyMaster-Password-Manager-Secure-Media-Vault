@@ -1,0 +1,67 @@
+KeyMaster Tier 2 - the Rust crypto engine
+==========================================
+
+What this adds: a small Rust library ("the engine") that does Argon2id (PIN to
+key), AES-256-GCM (encrypt and decrypt) and random bytes. The app loads it with
+dart:ffi. If the library is missing, has the wrong version or fails its
+start-up self-test, the app uses the old Dart code instead. Both make exactly
+the same bytes, so your vault opens either way.
+
+You do NOT install Rust. GitHub builds the Android libraries for you.
+
+This zip holds only the files that change or are new (this note is saved as
+engine/INSTALL.txt, so it travels with the repository). Unlike earlier phases it
+reaches OUTSIDE the client folder, so extract it in the REPOSITORY folder (the
+one that contains the folders "client" and "server"), not inside client.
+
+1. Stop "flutter run". Start from an up-to-date main and make a branch:
+     git checkout main
+     git pull
+     git checkout -b tier2-rust-engine
+
+2. In the repository folder, extract this zip over the project:
+     Expand-Archive -Path "$env:USERPROFILE\Downloads\keymaster-tier2-dropin.zip" -DestinationPath . -Force
+   (Or right-click the zip -> Extract All -> choose the repository folder ->
+   replace when asked.) Three existing files are replaced: crypto_service.dart,
+   main.dart and settings_screen.dart.
+
+3. Tier 2 needs ONE new package, for dart:ffi. In the client folder:
+     cd client
+     flutter pub add ffi
+
+4. Still in client, run the check:
+     powershell -ExecutionPolicy Bypass -File .\check_tier2.ps1
+   Expect: files ok, "not yet" for the three libraries (that is fine now),
+   no analyzer errors, all tests passed.
+
+5. Push the branch so GitHub builds the engine:
+     cd ..
+     git add engine .github client/lib client/test client/check_tier2.ps1 client/install_engine_libs.ps1 client/pubspec.yaml client/pubspec.lock
+     git commit -m "Tier 2: Rust crypto engine with Dart fallback"
+   (The long list keeps the tier2_report.txt files that the check writes out
+   of the commit. They are only for you and me.)
+     git push -u origin tier2-rust-engine
+   Then open the repository on github.com -> Actions -> "Crypto engine". Wait
+   for the three jobs to turn green (about 5 to 10 minutes).
+
+6. On that run's page, scroll down to Artifacts and download
+   "keymaster-engine-android". Then, in the client folder:
+     powershell -ExecutionPolicy Bypass -File .\install_engine_libs.ps1
+     powershell -ExecutionPolicy Bypass -File .\check_tier2.ps1 -RequireLibs
+
+7. Run on the phone and look at Settings -> Diagnostics -> Crypto engine:
+     flutter run --release
+
+The full guide with screenshots to take and what to send back is in the Claude
+doc "KeyMaster Tier 2 guide".
+
+Do not touch: pubspec.yaml (except by "flutter pub add ffi"), the android
+folder (except the libraries the script installs), and any file not listed.
+
+New files:     engine/ (Rust library, tests, test-answer generator),
+               .github/workflows/engine.yml,
+               client/lib/native_engine.dart, engine_vectors.dart,
+               engine_status_screen.dart,
+               client/test/engine_vectors_test.dart, native_engine_test.dart,
+               client/check_tier2.ps1, client/install_engine_libs.ps1
+Changed files: client/lib/crypto_service.dart, main.dart, settings_screen.dart

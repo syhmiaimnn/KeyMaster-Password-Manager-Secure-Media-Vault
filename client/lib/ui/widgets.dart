@@ -517,7 +517,7 @@ class PageTitle extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing != null) trailing!,
+        ?trailing,
       ],
     );
   }
@@ -541,7 +541,7 @@ class SectionLabel extends StatelessWidget {
               style: AppText.overline.copyWith(color: p.muted),
             ),
           ),
-          if (trailing != null) trailing!,
+          ?trailing,
         ],
       ),
     );

@@ -6,7 +6,9 @@ import 'app_lock.dart';
 import 'app_settings.dart';
 import 'change_pin_screen.dart';
 import 'confirm_pin_sheet.dart';
+import 'crypto_service.dart';
 import 'decoy_screen.dart';
+import 'engine_status_screen.dart';
 import 'intruder_log_screen.dart';
 import 'intruder_service.dart';
 import 'keystore_biometric.dart';
@@ -451,6 +453,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
               subtitle: 'Times a real unlock on this phone',
               onTap: _openSpeedTest,
             ),
+            SettingTile(
+              icon: Icons.memory_rounded,
+              color: p.violet,
+              title: 'Crypto engine',
+              subtitle: CryptoService.engineStatus.kind == EngineKind.rust
+                  ? 'Rust engine in use. Tap for the self-test and speed.'
+                  : 'Dart code in use. Tap to see why.',
+              onTap: () => _open(const EngineStatusScreen()),
+            ),
           ],
         ),
         const SectionLabel('About'),
@@ -653,6 +664,15 @@ class _SpeedTestSheetState extends State<_SpeedTestSheet> {
           ),
         ],
         const SizedBox(height: 10),
+        Text(
+          'Measured with the ${CryptoService.engineStatus.label}.',
+          textAlign: TextAlign.center,
+          style: AppText.caption.copyWith(
+            color: p.text,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 6),
         Text(
           'Unlocking takes about this long, plus a few milliseconds for '
           'decryption. Write your phone model next to the numbers. On a phone '

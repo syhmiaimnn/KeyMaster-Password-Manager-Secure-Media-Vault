@@ -1,4 +1,5 @@
 /// Small text helpers. No Flutter code here, so they are easy to test.
+library;
 
 const List<String> _months = [
   'Jan',

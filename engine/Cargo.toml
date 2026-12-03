@@ -1,0 +1,26 @@
+[package]
+name = "keymaster_engine"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "KeyMaster Tier 2: the cryptographic service layer (AES-256-GCM, Argon2id, secure random) behind a small C interface."
+publish = false
+
+[lib]
+name = "keymaster_engine"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# AES-256-GCM. The "aes" feature of aes-gcm is the cipher itself; the plain
+# `aes` line below only switches on wiping of the key schedule when it is dropped.
+aes-gcm = { version = "0.10.3", default-features = false, features = ["aes", "alloc", "getrandom"] }
+aes = { version = "0.8.4", features = ["zeroize"] }
+# Argon2id. "zeroize" lets the working memory be wiped after every derivation.
+argon2 = { version = "0.5.3", default-features = false, features = ["alloc", "zeroize"] }
+zeroize = "1.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
