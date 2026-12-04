@@ -6,7 +6,9 @@ import 'clean_share_service.dart';
 import 'confirm_pin_sheet.dart';
 import 'folder_actions.dart';
 import 'folder_screen.dart';
+import 'photo_finder_screen.dart';
 import 'photo_folder.dart';
+import 'security_service.dart';
 import 'ui/format.dart';
 import 'ui/theme.dart';
 import 'ui/widgets.dart';
@@ -58,6 +60,13 @@ class _MediaVaultScreenState extends State<MediaVaultScreen> {
 
   Future<void> _newFolder() async {
     await createFolder(context);
+  }
+
+  /// ID Guard: find ID cards, card numbers and passport pages in the gallery.
+  Future<void> _openFinder() async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (context) => const PhotoFinderScreen()),
+    );
   }
 
   void _showKeyTree() {
@@ -176,6 +185,34 @@ class _MediaVaultScreenState extends State<MediaVaultScreen> {
     );
   }
 
+  /// The way into ID Guard. It is not shown in the decoy vault, because the
+  /// finder moves photos out of the gallery and must only work on the real one.
+  Widget _finderCard(Palette p) {
+    return AppCard(
+      onTap: _openFinder,
+      child: Row(
+        children: [
+          IconBadge(icon: Icons.badge_rounded, color: p.violet, size: 44),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('ID Guard', style: AppText.subtitle),
+                const SizedBox(height: 2),
+                Text(
+                  'Find ID cards, card numbers and passwords in your gallery.',
+                  style: AppText.caption.copyWith(color: p.muted),
+                ),
+              ],
+            ),
+          ),
+          Icon(Icons.chevron_right_rounded, color: p.muted),
+        ],
+      ),
+    );
+  }
+
   Widget _folderCard(Palette p, PhotoFolder folder) {
     final photos = _store.photosIn(folder.id);
     final bytes = photos.fold<int>(0, (sum, photo) => sum + photo.sizeBytes);
@@ -260,7 +297,15 @@ class _MediaVaultScreenState extends State<MediaVaultScreen> {
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-            child: _header(p, folders),
+            child: Column(
+              children: [
+                _header(p, folders),
+                if (!SecurityService().isDecoySession) ...[
+                  const SizedBox(height: 16),
+                  _finderCard(p),
+                ],
+              ],
+            ),
           ),
         ),
         if (folders.isEmpty)

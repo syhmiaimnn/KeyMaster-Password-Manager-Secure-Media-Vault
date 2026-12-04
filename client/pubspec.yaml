@@ -45,6 +45,18 @@ dependencies:
   camera: ^0.12.2
   ffi: ^2.2.0
 
+  # Phase 8 (ID Guard): read the gallery, read text on the phone, and keep
+  # the screen on while the scan runs.
+  photo_manager: ^3.12.0
+  google_mlkit_text_recognition: ^0.17.1
+  wakelock_plus: ^1.4.0
+
+  # Phase 9 (Smart Share Shield): find faces, so they can be covered in the
+  # copy that is shared. Kept on the 0.15 line on purpose: it uses the same
+  # google_mlkit_commons as the text reader above (the 1.0 line does not, and
+  # the two would clash).
+  google_mlkit_face_detection: ^0.15.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,0 +1,43 @@
+﻿== 1. Are the Tier 2 files in place? ==
+ok          lib/native_engine.dart
+ok          lib/engine_vectors.dart
+ok          lib/engine_status_screen.dart
+ok          lib/crypto_service.dart
+ok          lib/main.dart
+ok          lib/settings_screen.dart
+ok          test/engine_vectors_test.dart
+ok          test/native_engine_test.dart
+ok          ..\engine\Cargo.toml
+ok          ..\engine\src\lib.rs
+ok          ..\engine\src\error.rs
+ok          ..\engine\src\random.rs
+ok          ..\engine\src\cipher.rs
+ok          ..\engine\src\kdf.rs
+ok          ..\engine\src\ffi.rs
+ok          ..\engine\tests\common\mod.rs
+ok          ..\engine\tests\vectors.rs
+ok          ..\engine\tests\ffi.rs
+ok          ..\.github\workflows\engine.yml
+
+All Tier 2 files are in place.
+
+== 2. The ffi package ==
+ok          the ffi package is in pubspec.yaml
+
+== 3. The Android libraries of the Rust engine ==
+ok          android/app/src/main/jniLibs/arm64-v8a/libkeymaster_engine.so  (350336 bytes)
+ok          android/app/src/main/jniLibs/armeabi-v7a/libkeymaster_engine.so  (254276 bytes)
+ok          android/app/src/main/jniLibs/x86_64/libkeymaster_engine.so  (399672 bytes)
+All three libraries are installed.
+ok          git will include the libraries when you push.
+
+== 4. What does the analyzer say? ==
+Running flutter pub get ...
+Running flutter analyze (about 30 seconds) ...
+errors: 0    warnings: 0    infos: 2
+The analyzer found no errors.
+
+== 5. Do the tests pass? ==
+Running all the tests. The Argon2id answer checks take a while in debug mode ...
+All the tests passed.
+The tests that load the Rust library are skipped on Windows. GitHub runs them.

@@ -1,0 +1,39 @@
+KeyMaster - Phase 8, update 1 (ID Guard)
+========================================
+
+Why: on the phone every photo came back "could not be read". This update shows
+the exact reason on the results screen and tries a second way to get the photo.
+It also makes the card rule more forgiving (see below).
+
+What is in this zip (every path starts with client/). All of them REPLACE the
+files you already have:
+
+  lib/photo_finder_service.dart   shows why a photo could not be read; if
+                                   Android will not give the full photo it reads
+                                   a large (2000 px) copy instead
+  lib/photo_finder_screen.dart    prints a "Technical detail" line under the
+                                   "could not read" note
+  lib/sensitive_rules.dart        card numbers whose groups are on separate lines
+                                   are now found; a card-like number with one
+                                   misread digit is shown as "Possible card
+                                   number" (weak, left unticked)
+  test/sensitive_rules_test.dart  64 tests (56 cases)
+  android/app/proguard-rules.pro  keep rules so the release build does not strip
+                                   the text reader
+  check_phase8.ps1                also notices files from before this update
+
+Steps:
+
+  1. Extract this zip into your KeyMaster folder (the one that contains the
+     client folder). Say yes to "replace files".
+  2. VS Code terminal, inside the client folder:
+         Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+         .\check_phase8.ps1
+     It must end with: no analyzer errors, all tests passed.
+  3. Run it again on the phone:
+         flutter run --release
+  4. Scan again (Newest 100). If the photos still cannot be read, a grey
+     "Technical detail: ..." line appears under the red note. Photograph that
+     line and send it. It contains no photo content.
+
+Nothing else changes. Photos are still never deleted without your choice.

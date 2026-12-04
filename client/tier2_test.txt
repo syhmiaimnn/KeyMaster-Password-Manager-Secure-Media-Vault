@@ -1,0 +1,222 @@
+﻿00:00 +0: loading C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_bytes_test.dart
+00:00 +0: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_bytes_test.dart: a photo-sized file survives encrypt then decrypt
+00:00 +1: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_bytes_test.dart: encrypted bytes are not the original bytes
+00:00 +2: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_bytes_test.dart: the same photo encrypts differently each time
+00:00 +3: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_bytes_test.dart: a wrong key is rejected
+00:00 +4: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_bytes_test.dart: a different purpose label (aad) is rejected
+00:00 +5: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_bytes_test.dart: one changed byte is detected
+00:00 +6: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_bytes_test.dart: the background versions give the same result
+00:06 +7: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_service_test.dart: CryptoService decrypt returns exactly what was encrypted
+00:06 +8: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_service_test.dart: CryptoService the same text gives different output each time (random nonce)
+00:06 +9: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_service_test.dart: CryptoService a wrong key is rejected
+00:06 +10: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_service_test.dart: CryptoService one changed byte is detected
+00:06 +11: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_service_test.dart: CryptoService data cannot be reused for another purpose (AAD)
+00:06 +12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/crypto_service_test.dart: CryptoService same PIN and salt give the same key, another PIN does not
+00:10 +13: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/decoy_seed_test.dart: decoy seed has passwords and notes, but no photos and no folders
+00:10 +14: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/decoy_seed_test.dart: decoy seed every entry has its own id and a title
+00:10 +15: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/decoy_seed_test.dart: decoy seed every password entry has a user name and a password
+00:10 +16: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/decoy_seed_test.dart: decoy seed every note has some text
+00:10 +17: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/decoy_seed_test.dart: decoy seed web addresses belong to the reserved example domains
+00:10 +18: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/decoy_seed_test.dart: decoy seed entries are dated in the past and spread over time
+00:10 +19: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/decoy_seed_test.dart: decoy seed it saves and opens like any vault data
+00:12 +20: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL opens: empty message
+00:12 +21: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL seals the same bytes: empty message
+00:12 +22: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL opens: short text with AAD
+00:12 +23: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL seals the same bytes: short text with AAD
+00:12 +24: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL opens: 32-byte vault key
+00:12 +25: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL seals the same bytes: 32-byte vault key
+00:12 +26: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL opens: 1000 bytes
+00:12 +27: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL seals the same bytes: 1000 bytes
+00:12 +28: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL opens: NIST test case 16
+00:12 +29: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL seals the same bytes: NIST test case 16
+00:12 +30: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: AES-256-GCM, answers made by OpenSSL the base64 form holds the same bytes
+00:12 +31: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: Argon2id, answers made by the reference C library small and fast (64 KiB, 1 pass, 1 lane)
+00:12 +32: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: Argon2id, answers made by the reference C library two lanes (256 KiB, 2 passes, 2 lanes)
+00:12 +33: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: Argon2id, answers made by the reference C library 64-byte output (128 KiB, 3 passes, 1 lane)
+00:12 +34: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/engine_vectors_test.dart: Argon2id, answers made by the reference C library deriveUnlockKey gives the reference key for the real settings
+00:14 +35: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/format_test.dart: formatBytes
+00:14 +36: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/format_test.dart: formatDate and formatDateTime
+00:14 +37: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/format_test.dart: timeAgo
+00:14 +38: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/format_test.dart: greeting follows the hour
+00:14 +39: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/format_test.dart: secondsLabel
+00:16 +40: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/intruder_payload_test.dart: pack and unpack the time, the count and the picture survive
+00:16 +41: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/intruder_payload_test.dart: pack and unpack a count of 0 is a test photo
+00:16 +42: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/intruder_payload_test.dart: pack and unpack an empty picture is kept as empty
+00:16 +43: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/intruder_payload_test.dart: pack and unpack the first four bytes tell how long the header is
+00:16 +44: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/intruder_payload_test.dart: damaged data is refused too short
+00:16 +45: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/intruder_payload_test.dart: damaged data is refused a header length of zero
+00:16 +46: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/intruder_payload_test.dart: damaged data is refused a header that claims to be longer than the data
+00:16 +47: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/intruder_payload_test.dart: damaged data is refused a header that is far too long
+00:16 +48: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/intruder_payload_test.dart: damaged data is refused a header that is not JSON
+00:16 +49: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/intruder_payload_test.dart: damaged data is refused a header with the wrong fields
+00:17 +50: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: new folder has a 32-byte key and a 16-character id
+00:17 +51: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: new folder two folders never share an id or a key
+00:17 +52: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: new folder trims the name and keeps the options
+00:17 +53: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: wrap and unwrap a photo key a wrapped key comes back exactly
+00:17 +54: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: wrap and unwrap a photo key the wrapped text does not contain the plain key
+00:17 +55: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: wrap and unwrap a photo key wrapping the same key twice gives different text
+00:17 +56: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: wrap and unwrap a photo key another folder cannot open the key
+00:17 +57: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: wrap and unwrap a photo key a folder with the same id but a different key cannot open it
+00:17 +58: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: wrap and unwrap a photo key a missing folder cannot open a wrapped key
+00:17 +59: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: wrap and unwrap a photo key a wrapped key copied onto another photo does not open
+00:17 +60: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: wrap and unwrap a photo key a changed wrapped key does not open
+00:17 +61: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: wrap and unwrap a photo key a key of the wrong length is refused
+00:17 +62: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: photos saved before Phase 6 a plain key still opens, even without a folder
+00:17 +63: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: photos saved before Phase 6 adopt locks the key with the folder and keeps it the same
+00:17 +64: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: move to another folder only the key is locked again
+00:17 +65: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: move to another folder the old folder can no longer open the moved photo
+00:17 +66: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: move to another folder a photo saved before Phase 6 can be moved too
+00:17 +67: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/key_tree_test.dart: move to another folder moving with the wrong source folder fails and changes nothing
+00:19 +68: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: categoryOf puts each field in the right kind
+00:19 +69: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: categoryOf settings and image details are harmless, everything else is not
+00:19 +70: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: categoryOf pointer fields are not data
+00:19 +71: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: categoryOf titles and risk levels
+00:19 +72: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: labels and values labelOf gives readable names
+00:19 +73: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: labels and values displayValue
+00:19 +74: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: decodeCoordinates turns degrees, minutes and seconds into decimal degrees
+00:19 +75: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: decodeCoordinates S and W give the other sides, in any letter case
+00:19 +76: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: decodeCoordinates accepts one, two or three parts
+00:19 +77: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: decodeCoordinates returns null for missing, broken or impossible values
+00:19 +78: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: a phone photo before cleaning lists the fields by kind and skips pointer fields
+00:19 +79: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: a phone photo before cleaning flags and score
+00:19 +80: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: a phone photo before cleaning summaries
+00:19 +81: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: a phone photo before cleaning the location summary falls back when the position cannot be decoded
+00:19 +82: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: a phone photo before cleaning the stored names hold no values and no duplicates
+00:19 +83: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: a phone photo before cleaning groupStored builds the Privacy report lists
+00:19 +84: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: the saved copy after cleaning nothing left means a perfect score
+00:19 +85: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: the saved copy after cleaning harmless technical fields do not make it unclean
+00:19 +86: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: the saved copy after cleaning a GPS field left behind makes it unclean
+00:19 +87: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: the saved copy after cleaning other fields left behind are counted
+00:19 +88: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: the saved copy after cleaning a block left behind makes it unclean
+00:19 +89: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: the saved copy after cleaning an EXIF block that cannot be read is treated as unclean
+00:20 +90: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: the saved copy after cleaning an embedded thumbnail block counts as a thumbnail
+00:20 +91: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: the saved copy after cleaning blocks marked harmless are ignored
+00:20 +92: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: the saved copy after cleaning data after the picture is other hidden data
+00:20 +93: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: score and level each kind adds its own weight
+00:20 +94: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: score and level many fields of one kind count once
+00:20 +95: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: score and level everything at once is 100
+00:20 +96: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_analysis_test.dart: score and level level boundaries
+00:21 +97: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: detectFormat recognises each format by its first bytes
+00:21 +98: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG a plain file (JFIF header, colour profile, tables) has nothing hidden
+00:21 +99: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG finds EXIF and reports its size
+00:21 +100: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG finds every kind of hidden block, in file order
+00:21 +101: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG an extended XMP segment counts as XMP
+00:21 +102: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG an unknown APP1 segment is other hidden data
+00:21 +103: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG Adobe colour flag is harmless, other APP14 data is not
+00:21 +104: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG stuffed bytes, restart markers and padding in the picture data do not confuse it
+00:21 +105: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG a few stray bytes after the end are ignored, a lot of data is not
+00:21 +106: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG a file cut off in the middle is reported as not fully understood
+00:21 +107: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG a file with no end marker is reported as not fully understood
+00:21 +108: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: JPEG a segment length below 2 stops the scan without an exception
+00:21 +109: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: PNG a plain file has nothing hidden
+00:21 +110: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: PNG finds EXIF, text notes, XMP, a time stamp and unknown chunks
+00:21 +111: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: PNG a file with no IEND chunk is not fully understood
+00:21 +112: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: PNG a chunk longer than the file does not crash
+00:21 +113: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: WebP a plain file has nothing hidden
+00:21 +114: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: WebP finds EXIF and XMP, including after an odd-sized chunk
+00:21 +115: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: WebP a chunk longer than the file is not fully understood
+00:22 +116: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: other input GIF and HEIC are not read, but are not an error
+00:22 +117: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/metadata_scanner_test.dart: other input random or empty bytes never throw
+00:22 +118: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: without the library a missing library gives null and a reason, not a crash
+00:22 +119: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: without the library prepareEngine falls back to the Dart code
+00:22 +120: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: without the library encrypting and decrypting still work after a failed prepare
+00:22 +121: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: without the library hexToBytes reads hex and refuses a damaged text
+00:22 +122: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library opens and reports interface version 1
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~1: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library passes every known-answer check, including the real settings
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~2: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library seal then open gives back the text, for many sizes
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~3: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library every seal uses a new nonce
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~4: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library a wrong key, a wrong AAD and a changed byte are refused
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~5: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library too short data and a bad key length are reported
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~6: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library Argon2id refuses numbers outside its limits
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~7: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library random bytes differ
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~8: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library Rust seals, Dart opens, and the other way round
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~9: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library CryptoService uses the engine once it is prepared
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~10: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library the unlock key from the engine is the reference key
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:22 +122 ~11: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/native_engine_test.dart: with the Rust library both engines make the same key, and the speed test runs
+  Skip: Set KEYMASTER_ENGINE_LIB to the path of libkeymaster_engine.so to run these tests.
+00:24 +122 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_generator_test.dart: has the requested length
+00:24 +123 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_generator_test.dart: always contains lowercase, uppercase, a digit and a symbol
+00:24 +124 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_generator_test.dart: has no symbols when symbols are switched off
+00:24 +125 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_generator_test.dart: two passwords are different
+00:24 +126 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_generator_test.dart: digits only when everything else is switched off
+00:24 +127 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_generator_test.dart: look-alike characters are left out when asked
+00:24 +128 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_generator_test.dart: never returns an empty password
+00:24 +129 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_generator_test.dart: a fixed seed gives a repeatable result (used only in tests)
+00:25 +130 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: PasswordTools.evaluate an empty password is very weak
+00:25 +131 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: PasswordTools.evaluate common passwords are weak, even with digits or symbols added
+00:25 +132 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: PasswordTools.evaluate sequences and repeats are weak
+00:25 +133 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: PasswordTools.evaluate a long random password is strong
+00:25 +134 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: PasswordTools.evaluate a longer password scores higher than a short one
+00:25 +135 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: PasswordTools.evaluate tips explain what to improve
+00:25 +136 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: SecurityReport an empty vault with the best settings scores 100
+00:25 +137 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: SecurityReport finds weak, reused and old passwords
+00:25 +138 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: SecurityReport notes and photos are not counted as passwords
+00:25 +139 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: SecurityReport weak device settings lower the score and show in the checklist
+00:25 +140 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: SecurityReport more problems never give a higher score
+00:25 +141 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: PinPolicy accepts a normal PIN
+00:25 +142 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: PinPolicy rejects the wrong length or non-digits
+00:25 +143 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/password_tools_test.dart: PinPolicy rejects easy PINs
+00:26 +144 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: key pair both keys are 32 bytes and each pair is new
+00:26 +145 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: seal and open the owner gets the message back
+00:26 +146 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: seal and open an empty message works
+00:26 +147 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: seal and open a large message works (a photo is tens of kilobytes)
+00:27 +148 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: seal and open the sealed bytes add exactly the documented overhead
+00:27 +149 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: seal and open the plain message cannot be found in the sealed bytes
+00:27 +150 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: seal and open sealing the same message twice gives different bytes
+00:27 +151 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: who can open it another key pair cannot open it
+00:27 +152 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: who can open it the right private key with the wrong public key cannot open it
+00:27 +153 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: who can open it the public key alone cannot open it
+00:27 +154 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: changed data changing any single byte makes opening fail
+00:27 +155 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: changed data a shortened message fails
+00:27 +156 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: changed data data shorter than the overhead is refused as a format problem
+00:27 +157 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: bad keys sealing to a key of the wrong size is refused
+00:27 +158 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/sealed_box_test.dart: bad keys opening with keys of the wrong size is refused
+00:28 +159 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: VaultData empty text is an empty vault
+00:28 +160 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: VaultData items and folders survive a round trip
+00:28 +161 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: VaultData the saved text is marked as version 2
+00:28 +162 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: VaultData a vault saved by Phase 5 (a plain list) still opens
+00:28 +163 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: VaultData a map without folders still opens
+00:28 +164 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: VaultData an unknown format is refused
+00:28 +165 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: PhotoFolder keeps its values through JSON
+00:28 +166 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: PhotoFolder a colour number outside the range is brought back into it
+00:28 +167 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: PhotoFolder copyWith changes only what it is told to
+00:28 +168 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: PhotoFolder validateName
+00:28 +169 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: VaultItem folderId a record saved before Phase 6 has no folder
+00:28 +170 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_data_test.dart: VaultItem folderId copyWith can set the folder and the key
+00:29 +171 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: slot names the real vault keeps the names earlier phases used
+00:29 +172 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: slot names the decoy vault has its own names
+00:29 +173 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: slot names no name is shared between the two vaults
+00:29 +174 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: slot names only the decoy slot says it is the decoy
+00:29 +175 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: wrap format encode and decode agree
+00:29 +176 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: wrap format text in the old format is not read as the new one
+00:29 +177 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: wrap format damaged text gives null, not an error
+00:29 +178 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: filler looks like a real slot a filler wrap has the same shape as a real one
+00:29 +179 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: filler looks like a real slot a filler wrap reads in the real format, with the real sizes
+00:29 +180 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: filler looks like a real slot a real wrap is exactly the size the filler assumes
+00:29 +181 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: filler looks like a real slot no PIN opens a filler wrap
+00:29 +182 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: filler looks like a real slot two filler wraps differ
+00:29 +183 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: filler looks like a real slot filler items are base64 and in the expected size range
+00:29 +184 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: filler looks like a real slot filler items are never the same twice
+00:29 +185 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: filler looks like a real slot no key opens filler items
+00:29 +186 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: slot flags an on value and an off value have the same length
+00:29 +187 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: slot flags they survive a round trip
+00:29 +188 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/vault_slot_test.dart: slot flags a key of the wrong size or other junk is refused
+00:30 +189 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/widget_test.dart: PinEntry six digits call onCompleted with the PIN
+00:32 +190 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/widget_test.dart: PinEntry backspace removes the last digit
+00:32 +191 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/widget_test.dart: PinEntry does nothing while disabled
+00:32 +192 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/widget_test.dart: PinEntry showError clears the dots so the PIN can be typed again
+00:33 +193 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/widget_test.dart: Shared widgets EmptyState shows its text and the action button
+00:33 +194 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/widget_test.dart: Shared widgets ScoreRing counts up to its score
+00:33 +195 ~12: C:/Users/Administrator/OneDrive/Documents/FYP/KeyMaster-Password-Manager-Secure-Media-Vault/client/test/widget_test.dart: Shared widgets ScoreRing colours follow the score
+00:33 +196 ~12: All tests passed!

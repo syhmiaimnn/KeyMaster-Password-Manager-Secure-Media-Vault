@@ -1,0 +1,6 @@
+﻿Analyzing client...                                             
+
+   info - Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` - lib\vault_slot.dart:38:56 - unintended_html_in_doc_comment
+   info - Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` - lib\vault_slot.dart:38:63 - unintended_html_in_doc_comment
+
+2 issues found. (ran in 5.6s)
