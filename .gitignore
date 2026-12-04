@@ -132,3 +132,9 @@ server/npm-debug.log*
 # System & OS files
 .DS_Store
 Thumbs.db
+# KeyMaster check output and install leftovers
+client/*_analyze.txt
+client/*_report.txt
+client/*_test.txt
+client/android/app/src/main/*.bak-*
+*.zip

@@ -1,0 +1,38 @@
+KeyMaster - Phase 8: ID Guard (Sensitive Photo Finder)
+=======================================================
+
+What is in this zip (every path starts with client/):
+
+  NEW   lib/sensitive_rules.dart        the rules that spot MyKad numbers, card
+                                         numbers, passport lines and password words
+  NEW   lib/photo_finder_service.dart   reads the gallery, reads the text (ML Kit),
+                                         moves photos into the vault, asks Android
+                                         to delete the originals
+  NEW   lib/photo_finder_screen.dart    the ID Guard screen
+  NEW   test/sensitive_rules_test.dart  52 tests (45 cases for the rules plus a few checks)
+  NEW   add_gallery_permissions.ps1     adds the gallery permissions to the manifest
+  NEW   check_phase8.ps1                checks everything and runs the tests
+  NEW   android/app/proguard-rules.pro  stops the release build from failing on ML Kit
+  NEW   PHASE8_INSTALL.txt              this file
+
+  CHANGED  lib/media_vault_screen.dart      the "ID Guard" card on the Photos tab
+  CHANGED  pubspec.yaml                     3 new packages
+  CHANGED  android/app/build.gradle.kts     uses proguard-rules.pro in the release build
+
+Steps (the guide has the same steps with pictures of what to expect):
+
+  1. Extract this zip into your KeyMaster folder (the one that contains the
+     client folder). Say yes to "replace files".
+  2. Terminal in VS Code, inside the client folder:
+         flutter pub get
+         powershell -ExecutionPolicy Bypass -File .\add_gallery_permissions.ps1
+         powershell -ExecutionPolicy Bypass -File .\check_phase8.ps1
+     The check must end with: no analyzer errors, all tests passed.
+  3. Run it on the phone, in release mode (the same way as for Tier 2):
+         flutter run --release
+  4. Test with MADE-UP photos only (the guide shows how). Never test with a real
+     ID card. "Move and delete" deletes the original for good.
+
+If "flutter pub get" says version solving failed, run these instead and tell me
+what it printed:
+         flutter pub add photo_manager google_mlkit_text_recognition wakelock_plus

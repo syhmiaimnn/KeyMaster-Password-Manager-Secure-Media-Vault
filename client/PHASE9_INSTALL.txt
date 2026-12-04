@@ -1,0 +1,59 @@
+KeyMaster - Phase 9 (Smart Share Shield)
+========================================
+
+What it does: when you share a photo from the vault ("Share a protected copy"),
+KeyMaster first looks for faces, MyKad and bank card numbers, passport lines,
+number plates and addresses ON THIS PHONE. It shows them marked on the photo.
+You check the marks, add or remove some, look at the After view, and only then
+share. The copy that leaves the app has faces turned into a heavy mosaic and
+the numbers hidden under solid bars. The photo inside the vault is NEVER
+changed. Hidden data (location, camera, time) is still removed as before.
+
+What is in this zip (every path starts with client/):
+
+  NEW files
+    lib/redaction_rules.dart        decides what to cover (pure logic, tested)
+    lib/shield_planner.dart         works out the mosaic and the bars (tested)
+    lib/image_fit.dart              maps touches on the screen to the photo (tested)
+    lib/shield_painter.dart         draws the Before and After views
+    lib/share_shield_service.dart   finds faces and text, makes the covered copy
+    lib/share_shield_screen.dart    the screen you see before sharing
+    test/redaction_rules_test.dart  63 cases + box maths
+    test/shield_planner_test.dart   mosaic and bar checks
+    test/image_fit_test.dart        screen-to-photo maths
+    check_phase9.ps1                checks everything and runs the tests
+
+  REPLACED files (they replace the ones you have)
+    lib/media_viewer_screen.dart    the share button now opens the new screen
+    lib/sensitive_rules.dart        one new helper (startsLikeCard)
+    lib/photo_finder_screen.dart    ID Guard text corrected: it removes HIDDEN
+                                    data, it does not blur the picture
+    pubspec.yaml                    your Phase 8 pubspec + one new package line
+    android/app/proguard-rules.pro  one new keep rule for the release build
+
+Steps:
+
+  1. Extract this zip into your KeyMaster folder (the one that contains the
+     client folder). Say yes to "replace files".
+     (If you changed pubspec.yaml yourself since Phase 8, do not replace it.
+     Instead run, inside client:  flutter pub add google_mlkit_face_detection:^0.15.1 )
+  2. VS Code terminal, inside the client folder:
+         Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+         .\check_phase9.ps1
+     It must end with: no analyzer errors, all the tests passed.
+  3. Run it on the phone:
+         flutter run --release
+     The first build is slower and the app is a few MB bigger (the face model
+     is included in the app, so face detection works with no internet).
+  4. In the app: Media vault > open a photo > share button. Follow the
+     step-by-step guide for the phone test.
+
+Good to know
+
+  * Nothing is sent anywhere. Faces and text are found on the phone.
+  * Detection is a GUESS. It can miss a small face, a tilted plate or an
+    address written in an unusual way, and it can cover something harmless.
+    That is why you always see the After view and can tap to uncover, tap a
+    line of text to cover it, or draw your own box.
+  * "Nothing was found" does NOT mean the photo is safe.
+  * The other app keeps its own copy of what you share.

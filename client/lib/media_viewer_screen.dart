@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'clean_share_service.dart';
 import 'media_vault_service.dart';
 import 'metadata_analysis.dart';
+import 'share_shield_screen.dart';
 import 'ui/format.dart';
 import 'ui/theme.dart';
 import 'ui/widgets.dart';
@@ -88,36 +89,41 @@ class _MediaViewerScreenState extends State<MediaViewerScreen> {
     });
   }
 
-  /// Decrypts the photo, checks it once more for hidden data, and hands the
-  /// clean copy to the share sheet.
+  /// Decrypts the photo, checks it once more for hidden data, lets the user
+  /// cover faces, ID numbers, plates and addresses (the vault photo is never
+  /// changed), and hands the copy to the share sheet.
   Future<void> _share() async {
     final photo = _photos[_index];
-    final ok = await confirmAction(
-      context,
-      title: 'Share a clean copy?',
-      message: 'KeyMaster makes a copy with no hidden data, checks it, and '
-          'opens the share sheet. The app you choose keeps that copy, and '
-          'KeyMaster can no longer control it. Nothing in your vault '
-          'changes.',
-      confirmLabel: 'Share',
-      icon: Icons.share_rounded,
-    );
-    if (!ok || !mounted) return;
 
     setState(() => _sharing = true);
     try {
       final copy = await widget.media.exportCleanCopy(photo);
       if (!mounted) return;
-      await _sharer.shareJpeg(copy.bytes);
+
+      final result = await Navigator.of(context).push<ShieldResult>(
+        MaterialPageRoute<ShieldResult>(
+          builder: (_) => ShareShieldScreen(
+            source: copy.bytes,
+            media: widget.media,
+          ),
+        ),
+      );
+      if (result == null || !mounted) return;
+
+      await _sharer.shareJpeg(result.bytes);
       if (!mounted) return;
       final left = copy.check.hiddenFieldCount;
-      showToast(
-        context,
-        left == 0
-            ? 'Clean copy checked: 0 hidden fields.'
-            : 'Clean copy checked: nothing that identifies you or the place.',
-        kind: ToastKind.success,
-      );
+      final String message;
+      if (result.isCovered) {
+        final count = result.coveredCount;
+        message = 'Protected copy checked: $count '
+            '${count == 1 ? 'area' : 'areas'} covered, no hidden data.';
+      } else if (left == 0) {
+        message = 'Clean copy checked: 0 hidden fields.';
+      } else {
+        message = 'Clean copy checked: nothing that identifies you or the place.';
+      }
+      showToast(context, message, kind: ToastKind.success);
     } catch (error) {
       if (!mounted) return;
       showToast(
@@ -318,7 +324,7 @@ class _MediaViewerScreenState extends State<MediaViewerScreen> {
                         onPressed: _deleting ? null : _showReport,
                       ),
                       IconButton(
-                        tooltip: 'Share a clean copy',
+                        tooltip: 'Share a protected copy',
                         icon: _sharing
                             ? const SizedBox(
                                 width: 20,
