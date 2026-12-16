@@ -35,7 +35,7 @@ enum VaultSlot {
   bool get isDecoy => this == VaultSlot.decoy;
 }
 
-/// How a wrapped vault key is written in storage: "v2.<salt>.<wrapped key>".
+/// How a wrapped vault key is written in storage: `v2.<salt>.<wrapped key>`.
 /// One value means one write, so a crash can never leave a new salt next to an
 /// old wrapped key. (Phases 0 to 2 used two values. See security_service.dart.)
 class WrapFormat {
