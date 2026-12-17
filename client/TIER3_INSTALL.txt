@@ -1,0 +1,50 @@
+KeyMaster - Tier 3 (blind sync server + Sync in the app)
+=======================================================
+
+What it does: lets the vault keep SEALED copies of your passwords and notes on
+a small server you run yourself, so a second phone with the same 12 recovery
+words can take them back. The server (Node.js + MongoDB Atlas) stores only
+ciphertext. It never receives your PIN, your vault key, your recovery words or
+a readable item. Photos and the decoy vault are not synced.
+
+What is in this zip (extract it in the repository folder, the one that
+contains the client folder):
+
+  NEW folder: server/            the sync server, its 31 tests, README.md
+  NEW (client/lib)               sync_planner, sync_url, sync_state,
+                                 sync_crypto, sync_payload, sync_client,
+                                 sync_service, sync_screen, restore_sync_screen
+  NEW (client/test)              sync_planner_test, sync_url_test,
+                                 sync_crypto_test, sync_state_test,
+                                 sync_payload_test, sync_client_test
+  NEW (client)                   add_network_permission.ps1, check_tier3.ps1
+  REPLACED (client/lib)          settings_screen.dart     a "Sync (prototype)" row
+                                 onboarding_screen.dart   a "Restore from KeyMaster Sync" link
+                                 pin_setup_screen.dart    can set up a phone from sync
+
+Your pubspec.yaml is NOT in this zip. No new Flutter package is needed.
+
+Steps (the guide has pictures-in-words for the database part):
+
+  1. Extract the zip in the repository folder. Say yes to "replace files".
+  2. Make a free MongoDB Atlas cluster and a connection string (guide, part A).
+  3. Server, in a terminal opened in the server folder:
+       copy .env.example .env          (then edit .env: MONGODB_URI, JWT_SECRET)
+       npm install
+       npm test                        (31 tests, no database needed)
+       npm run test:mongo              (the same store checks on YOUR Atlas database)
+       npm start                       (leave this window open while you test)
+     Allow Node.js through the Windows firewall when it asks (private networks).
+  4. On the phone, open  http://<your PC address>:3000/health  in the browser.
+     It must say "ok": true. The window of "npm start" prints the address.
+  5. App, in a terminal opened in the client folder:
+       Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+       .\add_network_permission.ps1
+       .\check_tier3.ps1
+       flutter run --release
+  6. In the app: Settings > Sync (prototype). Type the server address and your
+     12 recovery words, then press Turn on sync.
+
+Keep these out of Git (they are results of the checks, not source code). In the
+repository folder:
+       Add-Content .gitignore "`n*_report.txt`n*_analyze.txt`n*_test.txt`n*.bak-*"
