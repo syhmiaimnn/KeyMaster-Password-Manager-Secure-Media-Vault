@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_settings.dart';
 import 'pin_setup_screen.dart';
+import 'restore_sync_screen.dart';
 import 'ui/theme.dart';
 import 'ui/widgets.dart';
 
@@ -62,8 +63,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: Icons.cloud_off_rounded,
       color: (p) => p.violet,
       title: 'Private by design',
-      body: 'No account, no cloud, no tracking. Everything stays on this '
-          'phone and locks itself when you leave.',
+      body: 'No account and no tracking. Everything stays on this phone and '
+          'locks itself when you leave, unless you choose to keep sealed '
+          'copies on your own server.',
       orbit: const [
         Icons.wifi_off_rounded,
         Icons.timer_rounded,
@@ -96,6 +98,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
       fadeRoute<void>(const PinSetupScreen()),
+    );
+  }
+
+  /// A second phone (or this one after "Erase all data") can take its
+  /// passwords and notes back from the user's own KeyMaster server.
+  void _restore() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (context) => const RestoreSyncScreen()),
     );
   }
 
@@ -151,13 +161,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ],
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
+                padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
                 child: GradientButton(
                   label: _isLast ? 'Get started' : 'Continue',
                   icon: _isLast
                       ? Icons.rocket_launch_rounded
                       : Icons.arrow_forward_rounded,
                   onPressed: _next,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: TextButton(
+                  onPressed: _restore,
+                  child: Text(
+                    'Restore from KeyMaster Sync',
+                    style: TextStyle(
+                      color: p.muted,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
             ],

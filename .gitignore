@@ -138,3 +138,8 @@ client/*_report.txt
 client/*_test.txt
 client/android/app/src/main/*.bak-*
 *.zip
+
+*_report.txt
+*_analyze.txt
+*_test.txt
+*.bak-*

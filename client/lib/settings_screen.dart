@@ -15,6 +15,8 @@ import 'keystore_biometric.dart';
 import 'onboarding_screen.dart';
 import 'recovery_phrase_screen.dart';
 import 'security_service.dart';
+import 'sync_screen.dart';
+import 'sync_service.dart';
 import 'ui/format.dart';
 import 'ui/theme.dart';
 import 'ui/widgets.dart';
@@ -34,6 +36,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   BiometricStatus _biometricStatus = BiometricStatus.unavailable;
   bool _hasPhrase = false;
   bool _decoyOn = false;
+  bool _syncOn = false;
   int _newIntruderPhotos = 0;
   bool _busy = false;
 
@@ -53,11 +56,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
     // Only the real vault can read these two. The decoy vault never shows them.
     final real = security.isUnlocked && !security.isDecoySession;
     var decoyOn = false;
+    var syncOn = false;
     var newPhotos = 0;
     if (real) {
       try {
         decoyOn = await security.isDecoyEnabled();
         newPhotos = await IntruderService.instance.unseenCount();
+      } catch (_) {
+        // Shown as off.
+      }
+      try {
+        syncOn = await SyncService.instance.loadState() != null;
       } catch (_) {
         // Shown as off.
       }
@@ -67,6 +76,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _biometricStatus = status;
       _hasPhrase = hasPhrase;
       _decoyOn = decoyOn;
+      _syncOn = syncOn;
       _newIntruderPhotos = newPhotos;
     });
   }
@@ -426,6 +436,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const SectionLabel('Vault'),
         SettingGroup(
           children: [
+            if (!decoy)
+              SettingTile(
+                icon: Icons.sync_rounded,
+                color: p.accent,
+                title: 'Sync (prototype)',
+                subtitle: _syncOn
+                    ? 'On. Sealed copies of passwords and notes are on your '
+                        'own server.'
+                    : 'Off. Everything stays on this phone.',
+                onTap: _busy ? null : () => _openAndRefresh(const SyncScreen()),
+              ),
             SettingTile(
               icon: Icons.lock_rounded,
               color: p.primary,

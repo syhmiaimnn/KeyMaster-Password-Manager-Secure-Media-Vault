@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'app_settings.dart';
+import 'home_shell.dart';
 import 'password_tools.dart';
 import 'recovery_phrase_screen.dart';
 import 'security_service.dart';
+import 'sync_service.dart';
 import 'ui/pin_entry.dart';
 import 'ui/theme.dart';
 import 'ui/widgets.dart';
@@ -16,8 +18,15 @@ enum _Stage { create, confirm }
 /// First run: the user picks a 6-digit Master PIN on a keypad and repeats it.
 /// Then the app creates the vault, offers fingerprint unlock and moves on to
 /// the recovery phrase.
+///
+/// With [restore] (Tier 3), the same screen sets up a new phone from the sync
+/// server: the vault gets a new PIN and a new key, the 12 words typed to
+/// restore become its recovery phrase, and the items found on the server are
+/// put into it. The phrase step is then skipped, because it already exists.
 class PinSetupScreen extends StatefulWidget {
-  const PinSetupScreen({super.key});
+  final SyncRestorePlan? restore;
+
+  const PinSetupScreen({super.key, this.restore});
 
   @override
   State<PinSetupScreen> createState() => _PinSetupScreenState();
@@ -98,6 +107,15 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
         final enabled = await security.enableBiometrics();
         AppSettings.instance.setBiometricOn(enabled);
       }
+
+      final plan = widget.restore;
+      if (plan != null) {
+        // The 12 words typed to restore are this vault's recovery phrase too,
+        // so the same words keep working for recovery and for sync.
+        await security.storeRecoveryWords(plan.words);
+        await SyncService.instance.adoptRestore(plan);
+        await AppSettings.instance.setOnboardingDone();
+      }
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -118,6 +136,14 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
 
     await Future<void>.delayed(const Duration(milliseconds: 1400));
     if (!mounted) return;
+    if (widget.restore != null) {
+      // The recovery phrase already exists (the 12 words just typed).
+      Navigator.of(context).pushAndRemoveUntil(
+        fadeRoute<void>(const HomeShell()),
+        (route) => false,
+      );
+      return;
+    }
     // Next comes the recovery phrase, so a forgotten PIN is not the end.
     Navigator.of(context).pushAndRemoveUntil(
       fadeRoute<void>(const RecoveryPhraseScreen(firstRun: true)),
@@ -136,6 +162,15 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
 
   Widget _header(Palette p) {
     final confirm = _stage == _Stage.confirm;
+    final restore = widget.restore;
+    final intro = restore == null
+        ? 'Six digits that open everything. Next you will get a '
+            '12-word recovery phrase, in case you ever forget it.'
+        : 'Six digits that open the vault on this phone. They can be '
+            'different from the PIN on your other phone. Your '
+            '${restore.items.length} synced '
+            '${restore.items.length == 1 ? 'item comes' : 'items come'} '
+            'back after this.';
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 250),
       child: Column(
@@ -160,10 +195,7 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
           ),
           const SizedBox(height: 10),
           Text(
-            confirm
-                ? 'Enter the same six digits once more.'
-                : 'Six digits that open everything. Next you will get a '
-                    '12-word recovery phrase, in case you ever forget it.',
+            confirm ? 'Enter the same six digits once more.' : intro,
             textAlign: TextAlign.center,
             style: AppText.body.copyWith(color: p.muted),
           ),
@@ -173,6 +205,7 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
   }
 
   Widget _doneView(Palette p) {
+    final restore = widget.restore;
     return Center(
       child: TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: 0, end: 1),
@@ -204,12 +237,20 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
             const Text('Your vault is ready', style: AppText.display),
             const SizedBox(height: 10),
             Text(
-              'Encrypted and stored only on this phone.',
+              restore == null
+                  ? 'Encrypted and stored only on this phone.'
+                  : 'Restored ${restore.items.length} '
+                      '${restore.items.length == 1 ? 'item' : 'items'} and '
+                      'locked them with your new PIN.',
+              textAlign: TextAlign.center,
               style: AppText.body.copyWith(color: p.muted),
             ),
             const SizedBox(height: 4),
             Text(
-              'One more step: your recovery phrase.',
+              restore == null
+                  ? 'One more step: your recovery phrase.'
+                  : 'Your 12 words are the recovery phrase of this vault.',
+              textAlign: TextAlign.center,
               style: AppText.body.copyWith(color: p.muted),
             ),
           ],
